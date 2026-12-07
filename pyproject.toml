@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "autocvd"
+version = "0.1.0"
+description = "AutoCVD instrument control system."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "AutoCVD Team" },
+]
+license = { text = "MIT" }
+dependencies = [
+  "fastmcp>=2.13,<4",
+  "PyQt5==5.15.9",
+  "matplotlib",
+  "numpy",
+  "h5py",
+  "opencv-python",
+  "openai>=1.0,<3",
+  "pandas",
+  "pyserial",
+  "scipy",
+  "mecademicpy>=2.3,<3",
+]
+
+[project.scripts]
+autocvd = "autocvd.__main__:main"
+autocvd-gui = "autocvd.gui:main"
+autocvd-chat = "autocvd.chat:main"
+autocvd-mcp = "autocvd.mcp:main"
+autocvd-video-process = "autocvd.postprocessing.video_processing:main"
+autocvd-segment = "autocvd.postprocessing.segmentation:main"
+
+[tool.uv]
+required-environments = [
+  "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["autocvd", "prototypes"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/README.md",
+  "/pyproject.toml",
+  "/launch_gui.py",
+  "/headless_example.py",
+  "/verify_package.py",
+  "/toupcam.py",
+  "/toupcam.dll",
+  "/autocvd/**",
+  "/prototypes/**",
+]

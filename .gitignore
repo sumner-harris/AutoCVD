@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.dev-cache/
+autocvd/gui/data/
+settings.local.toml
+.private-settings.toml
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.h5
+*.hdf5

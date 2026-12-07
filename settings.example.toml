@@ -1,0 +1,43 @@
+config_version = 1
+
+# Copy this file outside the repository and supply site-specific values there.
+# Search order: AUTOCVD_CONFIG, %LOCALAPPDATA%\AutoCVD\settings.toml,
+# %PROGRAMDATA%\AutoCVD\settings.toml, then ignored settings.local.toml.
+
+[data]
+root = "C:\\path\\to\\AutoCVD-data"
+
+[instruments]
+alicat_address = "192.0.2.10"
+alicat_ports = { mfc1 = 10001, mfc2 = 10002, mfc3 = 10003 }
+com_port = "COM0"
+meca500_address = "192.0.2.20"
+olympus_address = "192.0.2.30"
+olympus_port = 10004
+prior_address = "192.0.2.40"
+prior_port = 10005
+smart_motor_address = "192.0.2.40"
+smart_motor_port = 10006
+
+[robot]
+holder_programs = { "1" = { pick = "example-pick-holder-1", place = "example-place-holder-1" } }
+crucible_programs = { place = "example-place-crucible", pick = "example-pick-crucible" }
+confirmed_programs = []
+
+[stage]
+z1_center = [1000, 1000]
+z2_center = [2000, 1000]
+load_position = [3000, 1000]
+prior_x_min_observed = 0
+z2_center_travel_verified = false
+
+[focus]
+default_position = 100000
+positions = { "1" = 100000, "2" = 100000, "3" = 100000, "4" = 100000, "5" = 100000, "6" = 100000 }
+stage_offsets = { "1" = [2000, 1000], "2" = [2000, 1000], "3" = [2000, 1000], "4" = [2000, 1000], "5" = [2000, 1000], "6" = [2000, 1000] }
+crosshair = { "1" = [0.5, 0.5], "2" = [0.5, 0.5], "3" = [0.5, 0.5], "4" = [0.5, 0.5], "5" = [0.5, 0.5], "6" = [0.5, 0.5] }
+autofocus_steps = { "1" = 2000, "2" = 2000, "3" = 2000, "4" = 2000, "5" = 2000, "6" = 2000 }
+
+[migrations]
+previous_focus_positions = {}
+previous_stage_offsets = {}
